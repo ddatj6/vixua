@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Vị Xưa - Tự Hào Gia Vị Bản Địa Việt Nam</title>
+    <title>Vị Xưa - Tự Hào Gia Vị Bản Địa Việt Nam | Hũ Thủy Tinh 500g</title>
     
     <!-- SEO & BRAND METADATA -->
     <meta name="description" content="Thương hiệu gia vị bản địa Vị Xưa: Muối tiêu hầm Sa Huỳnh, muối ớt, tiêu sọ, bột quế. 100% tự nhiên không hóa chất.">
     <meta property="og:title" content="Vị Xưa - Tự Hào Gia Vị Bản Địa Việt Nam">
     <meta property="og:image" content="combo3-lo.png">
 
-    <!-- CẤU HÌNH BIẾN WEB THÀNH APP TRÊN IPHONE & ANDROID (ẢNH 3) -->
+    <!-- CẤU HÌNH APP TRÊN ĐIỆN THOẠI (PWA) -->
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -34,12 +34,12 @@
             theme: {
                 extend: {
                     colors: {
-                        'vixua-burgundy': '#7D1C36',
-                        'vixua-burgundy-dark': '#480E1E',
-                        'vixua-cream': '#FCF9F5',
-                        'vixua-kraft': '#F4EBE3',
-                        'vixua-gold': '#C58F38',
-                        'vixua-dark': '#240F15'
+                        'vixua-burgundy': '#7D1C36',      /* Đỏ mận chủ đạo */
+                        'vixua-burgundy-dark': '#480E1E', /* Đỏ mận sẫm */
+                        'vixua-cream': '#FCF9F5',         /* Nền kem mộc */
+                        'vixua-kraft': '#F4EBE3',         /* Nền kraft ẩm thực */
+                        'vixua-gold': '#C58F38',          /* Vàng kim di sản */
+                        'vixua-dark': '#240F15'           /* Chữ nâu sẫm */
                     },
                     fontFamily: {
                         sans: ['"SVN-Gilroy"', 'Gilroy', '-apple-system', 'sans-serif'],
@@ -61,15 +61,14 @@
             border: 1px solid rgba(0, 0, 0, 0.08);
             box-shadow: 0 15px 35px -5px rgba(0, 0, 0, 0.12);
         }
-        /* Custom scrollbar */
+        .gallery-thumb-active {
+            border-color: #7D1C36 !important;
+            box-shadow: 0 0 0 2px rgba(125, 28, 54, 0.25);
+            background-color: #FCF9F5;
+        }
         ::-webkit-scrollbar { width: 6px; height: 6px; }
         ::-webkit-scrollbar-track { background: #FCF9F5; }
         ::-webkit-scrollbar-thumb { background: #7D1C36; border-radius: 4px; }
-        .gallery-thumb-active {
-            border-color: #7D1C36 !important;
-            box-shadow: 0 0 0 2px rgba(125, 28, 54, 0.2);
-            background-color: #FBF8F3;
-        }
     </style>
 </head>
 <body class="text-vixua-dark bg-white antialiased">
@@ -278,7 +277,7 @@
     </main>
 
 
-    <!-- ================= VIEW 3: TRANG CHI TIẾT SẢN PHẨM (BỐ CỤC CHUẨN DH FOODS - ẢNH 2) ================= -->
+    <!-- ================= VIEW 3: TRANG CHI TIẾT SẢN PHẨM CHUẨN DH FOODS (ẢNH KHÁC BIỆT + THÔNG TIN CHI TIẾT) ================= -->
     <main id="view-product-detail" class="page-view hidden py-10 bg-white min-h-screen">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             
@@ -296,20 +295,20 @@
                 </button>
             </div>
 
-            <!-- BỐ CỤC CHUẨN DH FOODS: DẢI ẢNH THUMBNAIL DỌC BÊN TRÁI + ẢNH TO BÊN PHẢI -->
-            <div class="grid lg:grid-cols-12 gap-8 items-start">
+            <!-- BỐ CỤC CHUẨN DH FOODS: DẢI ẢNH THUMBNAIL DỌC + KHUNG ẢNH LỚN + THÔNG SỐ -->
+            <div class="grid lg:grid-cols-12 gap-10 items-start">
                 
-                <!-- CỘT GALLERY ẢNH (BÊN TRÁI): GỒM DẢI ẢNH NHỎ DỌC + KHUNG ẢNH LỚN -->
+                <!-- CỘT GALLERY ẢNH DỌC BÊN TRÁI -->
                 <div class="lg:col-span-7 flex flex-col-reverse sm:flex-row gap-4 items-start">
                     
-                    <!-- DẢI ẢNH THUMBNAILS XẾP DỌC CÓ NÚT LÊN/XUỐNG CHUẨN ẢNH 2 -->
+                    <!-- Dải Thumbnails dọc có nút bấm điều hướng -->
                     <div class="flex sm:flex-col items-center gap-3 w-full sm:w-24 overflow-x-auto sm:overflow-visible py-1 flex-shrink-0">
                         <button onclick="scrollGalleryThumbs('up')" class="hidden sm:flex w-8 h-8 rounded-full bg-vixua-burgundy text-white items-center justify-center text-xs hover:opacity-90 shadow-sm transition-all mb-1">
                             <i class="fa-solid fa-arrow-up"></i>
                         </button>
 
                         <div id="gallery-thumbs-list" class="flex sm:flex-col gap-3 w-full">
-                            <!-- JS sẽ tự sinh danh sách 4 ảnh nhỏ (Hũ, bột, món ăn) -->
+                            <!-- JS render 4 ảnh riêng biệt của từng hũ -->
                         </div>
 
                         <button onclick="scrollGalleryThumbs('down')" class="hidden sm:flex w-8 h-8 rounded-full bg-vixua-burgundy text-white items-center justify-center text-xs hover:opacity-90 shadow-sm transition-all mt-1">
@@ -317,38 +316,56 @@
                         </button>
                     </div>
 
-                    <!-- KHUNG ẢNH TO CHÍNH (ĐỔI THEO ẢNH NHỎ ĐƯỢC CHỌN) -->
-                    <div class="flex-1 w-full bg-slate-50 p-6 rounded-3xl border border-slate-200 flex items-center justify-center min-h-[420px] max-h-[500px] relative overflow-hidden group">
-                        <img id="detail-main-img" src="muoi-tieu-ham.png" alt="Chi tiết sản phẩm" class="max-h-[400px] max-w-full object-contain filter drop-shadow-xl transition-all duration-300 group-hover:scale-105">
-                        <span class="absolute bottom-4 right-4 bg-white/80 p-2 rounded-xl text-slate-500 text-xs shadow-sm"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
+                    <!-- Khung Ảnh Lớn -->
+                    <div class="flex-1 w-full bg-slate-50 p-6 rounded-3xl border border-slate-200 flex items-center justify-center min-h-[440px] max-h-[520px] relative overflow-hidden group">
+                        <img id="detail-main-img" src="" alt="Chi tiết sản phẩm" class="max-h-[420px] max-w-full object-contain filter drop-shadow-xl transition-all duration-300 group-hover:scale-105">
+                        <span class="absolute bottom-4 right-4 bg-white/90 p-2.5 rounded-xl text-slate-500 text-xs shadow-sm"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
                     </div>
 
                 </div>
 
-                <!-- CỘT THÔNG TIN SẢN PHẨM & ĐẶT HÀNG (BÊN PHẢI) -->
+                <!-- CỘT THÔNG TIN SẢN PHẨM CHI TIẾT -->
                 <div class="lg:col-span-5 space-y-5">
                     <div>
-                        <span id="detail-badge" class="bg-vixua-burgundy text-white text-[10px] font-black px-3 py-1 rounded-full uppercase">Signature</span>
-                        <h1 id="detail-title" class="text-2xl sm:text-3xl font-black text-slate-900 mt-2 leading-tight">Muối Tiêu Hầm Sa Huỳnh</h1>
+                        <div class="flex items-center gap-2 mb-2">
+                            <span id="detail-badge" class="bg-vixua-burgundy text-white text-[10px] font-black px-3 py-1 rounded-full uppercase">Signature</span>
+                            <span id="detail-sku" class="text-[11px] text-slate-400 font-mono">SKU: VX-500-01</span>
+                        </div>
+                        <h1 id="detail-title" class="text-2xl sm:text-3xl font-black text-slate-900 leading-tight">Muối Tiêu Hầm Sa Huỳnh</h1>
                         <div class="flex items-center gap-2 mt-2 text-xs text-amber-500 font-bold">
                             <div><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
-                            <span class="text-slate-500 font-normal">(4.9/5 • 820 lượt đánh giá)</span>
+                            <span class="text-slate-500 font-normal">(4.9/5 • 820 đánh giá thực tế)</span>
                         </div>
                     </div>
 
-                    <div class="bg-slate-50 p-4 rounded-2xl flex items-baseline gap-4 border border-slate-200">
-                        <span id="detail-price" class="text-3xl font-black text-vixua-burgundy">65.000đ</span>
-                        <span class="text-xs text-slate-500">/ Hũ 500g</span>
+                    <!-- Giá bán chuẩn niêm yết -->
+                    <div class="bg-slate-50 p-4 rounded-2xl flex items-baseline justify-between border border-slate-200">
+                        <div>
+                            <span id="detail-price" class="text-3xl font-black text-vixua-burgundy">65.000đ</span>
+                            <span class="text-xs text-slate-500 ml-1">/ Hũ 500g</span>
+                        </div>
+                        <span class="text-xs text-green-700 font-bold bg-green-100 px-3 py-1 rounded-full"><i class="fa-solid fa-check mr-1"></i>Còn hàng</span>
+                    </div>
+
+                    <!-- CHỈ SỐ CẢM QUAN CHI TIẾT (SENSORY PROFILE) -->
+                    <div class="grid grid-cols-3 gap-2 text-center text-xs p-3.5 bg-vixua-cream rounded-2xl border border-vixua-gold/30">
+                        <div>
+                            <span class="text-[10px] text-slate-400 block font-bold uppercase">Độ Cay</span>
+                            <span id="detail-spiciness" class="font-bold text-vixua-burgundy text-sm">🌶️🌶️ 2/5</span>
+                        </div>
+                        <div class="border-x border-vixua-gold/20">
+                            <span class="text-[10px] text-slate-400 block font-bold uppercase">Xuất Xứ</span>
+                            <span id="detail-origin" class="font-bold text-slate-800 text-xs">Sa Huỳnh</span>
+                        </div>
+                        <div>
+                            <span class="text-[10px] text-slate-400 block font-bold uppercase">Quy Cách</span>
+                            <span class="font-bold text-slate-800 text-xs">Hũ 500g</span>
+                        </div>
                     </div>
 
                     <p id="detail-desc" class="text-sm text-slate-600 leading-relaxed font-normal"></p>
 
-                    <div class="text-xs space-y-1.5 border-t border-b border-slate-100 py-3 text-slate-600">
-                        <p>📦 <strong>Dung tích:</strong> Hũ thủy tinh nắp đen 500g kháng ẩm mốc</p>
-                        <p>🌿 <strong>Tiêu chuẩn:</strong> 0% Mì chính E621 • 0% Phẩm màu • 0% Chất bảo quản</p>
-                        <p>⏳ <strong>Hạn sử dụng:</strong> 18 tháng kể từ ngày sản xuất</p>
-                    </div>
-
+                    <!-- Chọn số lượng & Đặt hàng -->
                     <div class="flex items-center gap-4 pt-2">
                         <div class="flex items-center border border-slate-300 rounded-xl bg-slate-50">
                             <button onclick="adjustDetailQty(-1)" class="w-10 h-10 flex items-center justify-center font-bold text-slate-600 hover:text-black">-</button>
@@ -360,8 +377,51 @@
                             <span>Thêm Vào Giỏ Hàng</span>
                         </button>
                     </div>
+
+                    <!-- Cam kết dịch vụ -->
+                    <div class="grid grid-cols-2 gap-3 text-xs text-slate-600 pt-3 border-t border-slate-100">
+                        <div class="flex items-center gap-2"><i class="fa-solid fa-truck-fast text-vixua-gold"></i><span>Giao hàng toàn quốc</span></div>
+                        <div class="flex items-center gap-2"><i class="fa-solid fa-rotate-left text-vixua-gold"></i><span>Đổi trả trong 7 ngày</span></div>
+                    </div>
                 </div>
 
+            </div>
+
+            <!-- HỆ THỐNG TABS THÔNG TIN CHUYÊN SÂU CHUẨN DH FOODS (BẢNG THÀNH PHẦN, DINH DƯỠNG, MÓN ĂN KÈM) -->
+            <div class="mt-16 pt-10 border-t border-slate-200">
+                <div class="flex flex-wrap border-b border-slate-200 gap-4 sm:gap-8 text-sm font-bold">
+                    <button onclick="switchDetailTab('story')" id="tab-btn-story" class="detail-tab-btn pb-3 text-vixua-burgundy border-b-2 border-vixua-burgundy transition-all">Câu Chuyện & Nguồn Gốc</button>
+                    <button onclick="switchDetailTab('nutrition')" id="tab-btn-nutrition" class="detail-tab-btn pb-3 text-slate-400 hover:text-slate-800 transition-all">Bảng Thành Phần & Dinh Dưỡng</button>
+                    <button onclick="switchDetailTab('usage')" id="tab-btn-usage" class="detail-tab-btn pb-3 text-slate-400 hover:text-slate-800 transition-all">Gợi Ý Món Ăn & Cách Dùng</button>
+                    <button onclick="switchDetailTab('storage')" id="tab-btn-storage" class="detail-tab-btn pb-3 text-slate-400 hover:text-slate-800 transition-all">Bảo Quản & Tiêu Chuẩn</button>
+                </div>
+
+                <!-- Tab 1: Câu chuyện nguồn gốc -->
+                <div id="tab-content-story" class="detail-tab-content py-6 text-sm text-slate-700 leading-relaxed space-y-3">
+                    <p id="detail-tab-story-text">Muối biển kết tinh tự nhiên tại đồng muối Sa Huỳnh được đưa vào lu sành nung suốt 24 giờ trên bếp lửa hồng để khử chát. Tiêu đen Tiên Phước thu hái từ các gốc tiêu rừng cổ thụ, rang đảo lửa và đập dập thơm lừng.</p>
+                </div>
+
+                <!-- Tab 2: Thành phần & Dinh dưỡng -->
+                <div id="tab-content-nutrition" class="detail-tab-content py-6 text-sm text-slate-700 leading-relaxed space-y-3 hidden">
+                    <div class="max-w-xl bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-2">
+                        <p><strong>Thành phần chính:</strong> <span id="detail-ingredients">Muối hầm Sa Huỳnh (60%), Tiêu đen rừng Tiên Phước (40%)</span></p>
+                        <p><strong>Cam kết an toàn:</strong> Hoàn toàn 0% Mì chính (E621), 0% Phẩm màu nhân tạo, 0% Chất bảo quản.</p>
+                        <p><strong>Chỉ tiêu chất lượng:</strong> Độ ẩm ≤ 5%, Hàm lượng tro không tan ≤ 0.5%.</p>
+                    </div>
+                </div>
+
+                <!-- Tab 3: Cách dùng & Món ăn -->
+                <div id="tab-content-usage" class="detail-tab-content py-6 text-sm text-slate-700 leading-relaxed space-y-3 hidden">
+                    <p><strong>Cách sử dụng:</strong> <span id="detail-usage-text">Dùng chấm trực tiếp với thịt luộc, gà đồi, hải sản hấp hoặc rắc nêm ướp thịt bò, sườn kho.</span></p>
+                    <p><strong>Mẹo nêm ngon:</strong> Vắt thêm nửa lát chanh tươi và dầm vài lát ớt chỉ thiên để chén muối chấm dậy vị chua cay mặn ngọt hài hòa.</p>
+                </div>
+
+                <!-- Tab 4: Bảo quản -->
+                <div id="tab-content-storage" class="detail-tab-content py-6 text-sm text-slate-700 leading-relaxed space-y-3 hidden">
+                    <p>• <strong>Bảo quản:</strong> Nơi khô ráo, thoáng mát, tránh ánh nắng trực tiếp. Luôn vặn chặt nắp đen sau mỗi lần sử dụng để hạt gia vị giữ trọn tinh dầu.</p>
+                    <p>• <strong>Hạn sử dụng:</strong> 18 tháng kể từ ngày sản xuất in trên đáy hũ.</p>
+                    <p>• <strong>Quy cách đóng gói:</strong> Hũ thủy tinh cao cấp 500g kháng ẩm chuyên dụng.</p>
+                </div>
             </div>
 
         </div>
@@ -432,18 +492,18 @@
                     </div>
                 </div>
                 <div class="bg-white rounded-3xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-xl transition-all">
-                    <img src="https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=600&q=80" class="w-full h-52 object-cover">
+                    <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=600&q=80" class="w-full h-52 object-cover">
                     <div class="p-6 space-y-3">
-                        <h3 class="font-bold text-lg text-slate-900">Tôm Hấp Nước Dừa Chấm Muối Ớt Cay Nồng</h3>
-                        <p class="text-xs text-slate-600 leading-relaxed">Muối ớt cay thơm đượm vị khói bếp làm bừng sáng vị ngọt thanh từ thịt tôm càng tươi rói.</p>
+                        <h3 class="font-bold text-lg text-slate-900">Thịt Nướng Sa Tế Muối Ớt Rừng</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">Muối ớt cay thơm đượm vị khói bếp làm bừng sáng vị ngọt béo từ thớ thịt xiên nướng than hoa.</p>
                         <button onclick="openProductDetail(2)" class="text-xs font-bold text-vixua-burgundy hover:underline">Xem hũ gia vị dùng cho món này ➔</button>
                     </div>
                 </div>
                 <div class="bg-white rounded-3xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-xl transition-all">
-                    <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=600&q=80" class="w-full h-52 object-cover">
+                    <img src="https://images.unsplash.com/photo-1582878826629-29b7ad1cdc43?auto=format&fit=crop&w=600&q=80" class="w-full h-52 object-cover">
                     <div class="p-6 space-y-3">
-                        <h3 class="font-bold text-lg text-slate-900">Sườn Non Kho Tiêu & Bột Quế Trà Bồng</h3>
-                        <p class="text-xs text-slate-600 leading-relaxed">Mẹo ướp thịt sườn cùng bột quế cổ thụ và tiêu sọ Tiên Phước cho nước kho lên màu cánh gián thơm lừng.</p>
+                        <h3 class="font-bold text-lg text-slate-900">Phở Bò & Sườn Non Kho Bột Quế Trà Bồng</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">Mẹo ướp thịt sườn cùng bột quế cổ thụ và tiêu sọ Tiên Phước cho nước kho lên màu cánh gián tự nhiên thơm lừng.</p>
                         <button onclick="openProductDetail(7)" class="text-xs font-bold text-vixua-burgundy hover:underline">Xem hũ gia vị dùng cho món này ➔</button>
                     </div>
                 </div>
@@ -570,157 +630,217 @@
     </div>
 
 
-    <!-- ================= JAVASCRIPT ================= -->
+    <!-- ================= JAVASCRIPT: 10 SẢN PHẨM VỚI BỘ GALLERY ẢNH RIÊNG BIỆT 100% ================= -->
     <script>
         const SPICES_DATA = [
             { 
                 id: 1, 
+                sku: "VX-500-MT",
                 name: "Muối Tiêu Hầm Sa Huỳnh", 
                 cat: "muoi", 
+                origin: "Đồng Muối Sa Huỳnh",
+                spiciness: "🌶️🌶️ 2/5",
                 price: 65000, 
                 badge: "Signature", 
                 img: "muoi-tieu-ham.png", 
-                desc: "Hũ thủy tinh 500g tiêu đen Tiên Phước đập dập thơm cay nồng và muối biển Sa Huỳnh nung lu sành 24h.",
+                desc: "Hũ thủy tinh 500g hạt tiêu đen Tiên Phước đập dập thơm cay nồng và muối biển Sa Huỳnh nung lu sành 24h.",
+                ingredients: "Muối biển hầm nung Sa Huỳnh (60%), Tiêu đen rừng Tiên Phước đập dập (40%).",
+                usage: "Chuyên chấm thịt gà đồi luộc, thịt ba chỉ, hải sản hấp hoặc rắc nêm bò áp chảo.",
+                story: "Hạt muối Sa Huỳnh kết tinh từ nắng gió miền Trung được nung suốt 24 giờ trong lu sành đất nung để bẻ gãy vị mặn chát gắt, chỉ còn lại hậu vị ngọt thanh dịu lành.",
                 gallery: [
                     "muoi-tieu-ham.png",
                     "https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=600&q=80",
                     "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80",
-                    "combo3-lo.png"
+                    "https://images.unsplash.com/photo-1565680018434-b513d5e5fd47?auto=format&fit=crop&w=600&q=80"
                 ]
             },
             { 
                 id: 2, 
+                sku: "VX-500-MO",
                 name: "Hũ Muối Ớt Cay Thơm", 
                 cat: "muoi", 
+                origin: "Núi Rừng Bản Địa",
+                spiciness: "🌶️🌶️🌶️🌶️ 4/5",
                 price: 70000, 
                 badge: "Cay Thơm", 
                 img: "muoi-ot.png", 
-                desc: "Hũ thủy tinh 500g muối ớt nướng củi cay nồng nàn kích thích vị giác.",
+                desc: "Hũ thủy tinh 500g muối ớt nướng củi cay nồng nàn kích thích trọn vẹn vị giác bữa ăn.",
+                ingredients: "Muối hầm Sa Huỳnh (55%), Ớt xiêm rừng nướng củi sấy thăng hoa (45%).",
+                usage: "Chấm trái cây giòn chua (xoài, cóc, ổi), tôm hấp dừa, thịt nướng than hoa.",
+                story: "Những trái ớt hiểm chỉ thiên được nướng trên than củi rồi sao khô cùng muối hầm, mang đến hương thơm khói bếp quê nhà đặc trưng.",
                 gallery: [
                     "muoi-ot.png",
-                    "https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=600&q=80",
-                    "https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=600&q=80",
-                    "combo3-lo.png"
+                    "https://images.unsplash.com/photo-1588252303782-cb80119abd6d?auto=format&fit=crop&w=600&q=80",
+                    "https://images.unsplash.com/photo-1619566636858-adf3ef46400b?auto=format&fit=crop&w=600&q=80",
+                    "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=600&q=80"
                 ]
             },
             { 
                 id: 3, 
+                sku: "VX-500-ML",
                 name: "Hũ Muối Lạc Rang Bếp Quê", 
                 cat: "muoi", 
+                origin: "Đồng Bằng Miền Trung",
+                spiciness: "0/5 Không Cay",
                 price: 55000, 
                 badge: "Bùi Béo", 
                 img: "muoi-lac-rang.png", 
-                desc: "Hũ 500g đậu phộng sẻ rang vàng giòn rụm giã dập cùng muối hầm đưa cơm.",
+                desc: "Hũ 500g đậu phộng sẻ rang vàng giòn rụm giã dập cùng muối hầm thơm bùi đưa cơm.",
+                ingredients: "Đậu phộng (lạc sẻ giống thuần chủng) (75%), Muối hầm Sa Huỳnh (25%).",
+                usage: "Ăn kèm cơm nóng, chấm rau củ luộc, xôi vò, cơm nắm lá chuối.",
+                story: "Lạc sẻ củ nhỏ nhưng chắc hạt, nhiều dầu bùi, được rang củi đảo đều tay cho đến khi dậy mùi thơm ngậy giòn rụm.",
                 gallery: [
                     "muoi-lac-rang.png",
-                    "https://images.unsplash.com/photo-1518110925495-5fe2fda0442c?auto=format&fit=crop&w=600&q=80",
-                    "https://images.unsplash.com/photo-1506368249639-73a05d6f6488?auto=format&fit=crop&w=600&q=80",
-                    "combo3-lo.png"
+                    "https://images.unsplash.com/photo-1567894340315-735d7c361db0?auto=format&fit=crop&w=600&q=80",
+                    "https://images.unsplash.com/photo-1516684732162-798a0062be99?auto=format&fit=crop&w=600&q=80",
+                    "https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=600&q=80"
                 ]
             },
             { 
                 id: 4, 
+                sku: "VX-500-TS",
                 name: "Hũ Tiêu Sọ Rừng Tiên Phước Xay", 
                 cat: "tieu", 
+                origin: "Rừng Già Tiên Phước",
+                spiciness: "🌶️🌶️🌶️ 3/5",
                 price: 125000, 
                 badge: "Thượng Hạng", 
                 img: "tieu-so.png", 
                 desc: "Hũ 500g tiêu sọ chà vỏ tự nhiên, tinh dầu cay ấm sâu lắng, không gắt cổ.",
+                ingredients: "100% hạt tiêu sọ Tiên Phước chà vỏ tự nhiên, xay vỡ.",
+                usage: "Rắc súp cua, cháo cá, bò lúc lắc, ướp giò chả và các món xào cao cấp.",
+                story: "Được làm từ những chùm tiêu chín cây đỏ mọng, ngâm nước suối tự nhiên và chà sạch lớp vỏ đen, giữ lại nhân sọ trắng ngà giàu tinh dầu.",
                 gallery: [
                     "tieu-so.png",
-                    "https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&w=600&q=80",
-                    "https://images.unsplash.com/photo-1509358271058-acd02cc93858?auto=format&fit=crop&w=600&q=80",
-                    "combo3-lo.png"
+                    "https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=600&q=80",
+                    "https://images.unsplash.com/photo-1558030006-450675393462?auto=format&fit=crop&w=600&q=80",
+                    "https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&w=600&q=80"
                 ]
             },
             { 
                 id: 5, 
+                sku: "VX-500-TC",
                 name: "Hũ Tiêu Chín Đỏ Đảo Phú Quốc", 
                 cat: "tieu", 
+                origin: "Đảo Ngọc Phú Quốc",
+                spiciness: "🌶️🌶️ 2.5/5",
                 price: 145000, 
                 badge: "Quý Hiếm", 
                 img: "tieu-chin.png", 
                 desc: "Hũ 500g hạt tiêu chín cây thu hái từng chùm giàu tinh dầu thơm ngọt nức mũi.",
+                ingredients: "100% hạt tiêu chín đỏ đảo Phú Quốc phơi nắng biển tự nhiên.",
+                usage: "Nấu nước dùng phở, kho cá trê, ngâm giấm ớt, làm gia vị steak tiêu.",
+                story: "Người nông dân Phú Quốc phải chọn lựa từng hạt tiêu chuyển đỏ mọng trên cành, phơi trên thảm cót đón gió biển mặn mòi.",
                 gallery: [
                     "tieu-chin.png",
                     "https://images.unsplash.com/photo-1509358271058-acd02cc93858?auto=format&fit=crop&w=600&q=80",
-                    "https://images.unsplash.com/photo-1506368249639-73a05d6f6488?auto=format&fit=crop&w=600&q=80",
-                    "combo3-lo.png"
+                    "https://images.unsplash.com/photo-1532336414038-cf19250c5757?auto=format&fit=crop&w=600&q=80",
+                    "https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=600&q=80"
                 ]
             },
             { 
                 id: 6, 
+                sku: "VX-500-BO",
                 name: "Hũ Bột Ớt Cay Nguyên Chất", 
                 cat: "thao-moc", 
+                origin: "Nông Trại Hữu Cơ",
+                spiciness: "🌶️🌶️🌶️🌶️🌶️ 5/5",
                 price: 65000, 
                 badge: "Cay Nồng", 
                 img: "bot-ot.png", 
                 desc: "Hũ 500g ớt sấy lạnh xay mịn, màu đỏ tự nhiên 100%, không pha trộn phẩm màu.",
+                ingredients: "100% ớt chỉ thiên sấy thăng hoa xay mịn, bỏ cuống.",
+                usage: "Nấu bún bò Huế, lẩu thái hải sản, muối kim chi, làm sốt nướng cay.",
+                story: "Quy trình sấy lạnh khép kín giữ lại sắc đỏ tươi tắn của ớt tươi mà không cần bất kỳ một giọt phẩm màu công nghiệp nào.",
                 gallery: [
                     "bot-ot.png",
-                    "https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=600&q=80",
-                    "https://images.unsplash.com/photo-1532336414038-cf19250c5757?auto=format&fit=crop&w=600&q=80",
-                    "combo3-lo.png"
+                    "https://images.unsplash.com/photo-1590301157890-4810ed352733?auto=format&fit=crop&w=600&q=80",
+                    "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=600&q=80",
+                    "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80"
                 ]
             },
             { 
                 id: 7, 
+                sku: "VX-500-BQ",
                 name: "Hũ Bột Quế Rừng Trà Bồng", 
                 cat: "thao-moc", 
+                origin: "Đất Quế Trà Bồng",
+                spiciness: "🌶️ 1/5 Cay Ngọt",
                 price: 95000, 
                 badge: "Nguyên Chất", 
                 img: "bot-que.png", 
                 desc: "Hũ 500g vỏ quế cổ thụ Trà Bồng xay mịn, thơm ngọt thanh ấm, chuyên ướp kho & nướng.",
+                ingredients: "100% vỏ quế cổ thụ trên 15 năm tuổi vùng Trà Bồng xay mịn.",
+                usage: "Nấu nước phở truyền thống, ướp sườn nướng, kho cá, pha trà táo quế mật ong.",
+                story: "Đồng bào Kor vùng Trà Bồng gìn giữ những cánh rừng quế bạt ngàn với hàm lượng cinnamaldehyde cao nhất nước, vị ngọt dịu ấm nồng.",
                 gallery: [
                     "bot-que.png",
                     "https://images.unsplash.com/photo-1509358271058-acd02cc93858?auto=format&fit=crop&w=600&q=80",
-                    "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=600&q=80",
-                    "combo3-lo.png"
+                    "https://images.unsplash.com/photo-1582878826629-29b7ad1cdc43?auto=format&fit=crop&w=600&q=80",
+                    "https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&w=600&q=80"
                 ]
             },
             { 
                 id: 8, 
+                sku: "VX-500-BN",
                 name: "Hũ Bột Nghệ Nếp Rừng Tây Bắc", 
                 cat: "thao-moc", 
+                origin: "Đồi Cao Tây Bắc",
+                spiciness: "0/5 Thơm Dịu",
                 price: 85000, 
                 badge: "Giàu Curcumin", 
                 img: "bot-nghe.png", 
                 desc: "Hũ 500g bột nghệ nếp đỏ ruột vàng cam sấy lạnh, thơm nhẹ không hăng nồng.",
+                ingredients: "100% củ nghệ nếp giống bản địa Tây Bắc sấy lạnh xay mịn.",
+                usage: "Nấu chả cá Lã Vọng, bún cá cay, thắng màu kho cá, uống tinh nghệ mật ong.",
+                story: "Củ nghệ nếp đồi cao củ nhỏ, vỏ mỏng nhưng ruột đỏ quạch vàng ươm, lượng curcumin dồi dào gấp đôi nghệ trắng đồng bằng.",
                 gallery: [
                     "bot-nghe.png",
                     "https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&w=600&q=80",
-                    "https://images.unsplash.com/photo-1506368249639-73a05d6f6488?auto=format&fit=crop&w=600&q=80",
-                    "combo3-lo.png"
+                    "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=600&q=80",
+                    "https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=600&q=80"
                 ]
             },
             { 
                 id: 9, 
+                sku: "VX-500-BG",
                 name: "Hũ Bột Gừng Gió Đồi Cao", 
                 cat: "thao-moc", 
+                origin: "Rừng Núi Phía Bắc",
+                spiciness: "🌶️🌶️ 2/5 Cay Ấm",
                 price: 75000, 
                 badge: "Ấm Tỳ Vị", 
                 img: "bot-gung.png", 
                 desc: "Hũ 500g bột gừng sẻ vàng cay ấm, khử tanh nấu canh súp cực kỳ thơm ngon.",
+                ingredients: "100% củ gừng sẻ đồi già phơi sấy khô xay mịn.",
+                usage: "Khử tanh cá sông, nấu vịt om sấu, làm gà hấp gừng, pha trà ấm ngày lạnh.",
+                story: "Gừng sẻ trồng trên các sườn dốc đồi cao nhiều xơ, cay ấm đậm đà, mùi thơm nồng đặc trưng giúp làm ấm cơ thể.",
                 gallery: [
                     "bot-gung.png",
-                    "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80",
-                    "https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=600&q=80",
-                    "combo3-lo.png"
+                    "https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&w=600&q=80",
+                    "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=600&q=80",
+                    "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=600&q=80"
                 ]
             },
             { 
                 id: 10, 
+                sku: "VX-500-BH",
                 name: "Hũ Bột Hành Cổ Truyền", 
                 cat: "thao-moc", 
+                origin: "Làng Nghề Miền Trung",
+                spiciness: "0/5 Thơm Nức",
                 price: 80000, 
                 badge: "Đặc Sản", 
                 img: "bot-hanh.png", 
                 desc: "Hũ 500g hành sấy thăng hoa thơm nức, chuyên nêm ướp kho cá, xào thịt dậy vị quê.",
+                ingredients: "100% củ hành tím ta giống thuần sấy thăng hoa xay mịn.",
+                usage: "Ướp thịt kho tàu, xào rau củ, ướp chả giò nem rán, làm gia vị chiên xào tiện lợi.",
+                story: "Không cần cay mắt bóc hành mỗi bữa cơm, bột hành tím sấy thăng hoa giữ nguyên vẹn mùi thơm tự nhiên khi phi xào trên chảo nóng.",
                 gallery: [
                     "bot-hanh.png",
-                    "https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=600&q=80",
-                    "https://images.unsplash.com/photo-1506368249639-73a05d6f6488?auto=format&fit=crop&w=600&q=80",
-                    "combo3-lo.png"
+                    "https://images.unsplash.com/photo-1518977676601-b53f82aba655?auto=format&fit=crop&w=600&q=80",
+                    "https://images.unsplash.com/photo-1541832676-9b763b0239ab?auto=format&fit=crop&w=600&q=80",
+                    "https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=600&q=80"
                 ]
             }
         ];
@@ -744,7 +864,7 @@
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        /* ================= GALLERY CHI TIẾT SẢN PHẨM CHUẨN DH FOODS (ẢNH 2) ================= */
+        /* ================= GALLERY CHI TIẾT SẢN PHẨM KHÁC BIỆT 100% CHO TỪNG HŨ ================= */
         let currentDetailItem = null;
         let detailQty = 1;
 
@@ -760,33 +880,42 @@
             document.getElementById('detail-price').innerText = item.price.toLocaleString('vi-VN') + 'đ';
             document.getElementById('detail-desc').innerText = item.desc;
             document.getElementById('detail-badge').innerText = item.badge;
+            document.getElementById('detail-sku').innerText = `SKU: ${item.sku}`;
+            document.getElementById('detail-spiciness').innerText = item.spiciness;
+            document.getElementById('detail-origin').innerText = item.origin;
             document.getElementById('detail-qty').innerText = "1";
 
-            // Khởi tạo ảnh lớn mặc định là ảnh hũ số 1
+            // Cập nhật nội dung các Tab chuyên sâu
+            document.getElementById('detail-tab-story-text').innerText = item.story;
+            document.getElementById('detail-ingredients').innerText = item.ingredients;
+            document.getElementById('detail-usage-text').innerText = item.usage;
+
+            // Khởi tạo ảnh lớn là ảnh hũ đầu tiên
             const mainImgEl = document.getElementById('detail-main-img');
             mainImgEl.src = item.img;
 
-            // Xây dựng dải thumbnails xếp dọc bên trái (ảnh 2)
+            // Render dải ảnh Thumbnails dọc bên trái CHUẨN XÁC TỪNG SẢN PHẨM
             const thumbsList = document.getElementById('gallery-thumbs-list');
             thumbsList.innerHTML = '';
 
-            const galleryImgs = item.gallery && item.gallery.length ? item.gallery : [item.img, item.img, item.img, item.img];
+            const galleryImgs = item.gallery;
 
             galleryImgs.forEach((imgUrl, idx) => {
                 const thumbBtn = document.createElement('div');
                 thumbBtn.className = `w-16 h-16 sm:w-20 sm:h-20 rounded-2xl border-2 border-slate-200 bg-white p-1.5 flex items-center justify-center cursor-pointer transition-all hover:border-vixua-burgundy flex-shrink-0 ${idx === 0 ? 'gallery-thumb-active' : ''}`;
-                thumbBtn.innerHTML = `<img src="${imgUrl}" class="max-h-full max-w-full object-contain">`;
+                thumbBtn.innerHTML = `<img src="${imgUrl}" class="max-h-full max-w-full object-cover rounded-lg">`;
                 
                 thumbBtn.onclick = function() {
-                    // Đổi ảnh lớn
                     mainImgEl.src = imgUrl;
-                    // Đổi viền active
                     document.querySelectorAll('#gallery-thumbs-list > div').forEach(el => el.classList.remove('gallery-thumb-active'));
                     thumbBtn.classList.add('gallery-thumb-active');
                 };
 
                 thumbsList.appendChild(thumbBtn);
             });
+
+            // Mở tab đầu tiên mặc định
+            switchDetailTab('story');
 
             navigateTo('product-detail');
         }
@@ -796,6 +925,21 @@
             if (!list) return;
             const scrollAmt = dir === 'up' ? -80 : 80;
             list.scrollBy({ top: scrollAmt, behavior: 'smooth' });
+        }
+
+        function switchDetailTab(tabName) {
+            document.querySelectorAll('.detail-tab-btn').forEach(btn => {
+                btn.className = "detail-tab-btn pb-3 text-slate-400 hover:text-slate-800 transition-all";
+            });
+            document.querySelectorAll('.detail-tab-content').forEach(content => {
+                content.classList.add('hidden');
+            });
+
+            const activeBtn = document.getElementById(`tab-btn-${tabName}`);
+            const activeContent = document.getElementById(`tab-content-${tabName}`);
+
+            if (activeBtn) activeBtn.className = "detail-tab-btn pb-3 text-vixua-burgundy border-b-2 border-vixua-burgundy transition-all";
+            if (activeContent) activeContent.classList.remove('hidden');
         }
 
         function adjustDetailQty(delta) {
@@ -839,7 +983,7 @@
                     </div>
                     <div class="p-5 flex-1 flex flex-col justify-between">
                         <div>
-                            <span class="text-[10px] text-vixua-gold font-bold uppercase tracking-wider">Hũ Thủy Tinh 500g</span>
+                            <span class="text-[10px] text-vixua-gold font-bold uppercase tracking-wider">${item.origin} • 500g</span>
                             <h3 class="font-bold text-base text-slate-900 group-hover:text-vixua-burgundy transition-colors mt-0.5 cursor-pointer leading-snug" onclick="openProductDetail(${item.id})">${item.name}</h3>
                             <p class="text-xs text-slate-500 mt-1 line-clamp-2 leading-relaxed">${item.desc}</p>
                         </div>
@@ -870,7 +1014,7 @@
                     </div>
                     <div class="p-5 flex-1 flex flex-col justify-between">
                         <div>
-                            <span class="text-[10px] text-vixua-gold font-bold uppercase tracking-wider">Hũ Thủy Tinh 500g</span>
+                            <span class="text-[10px] text-vixua-gold font-bold uppercase tracking-wider">${item.origin} • 500g</span>
                             <h3 class="font-bold text-base text-slate-900 group-hover:text-vixua-burgundy transition-colors mt-0.5 cursor-pointer leading-snug" onclick="openProductDetail(${item.id})">${item.name}</h3>
                             <p class="text-xs text-slate-500 mt-1 line-clamp-2 leading-relaxed">${item.desc}</p>
                         </div>
