@@ -788,6 +788,64 @@
     </main>
 
 
+    <!-- =========================================================================
+         PAGE VIEW 9: TRANG THANH TOÁN THÀNH CÔNG (THEO MẪU BẠN GỬI)
+         ========================================================================= -->
+    <main id="view-checkout-success" class="page-view hidden bg-white min-h-[68vh] py-8 sm:py-12">
+        <div class="max-w-6xl mx-auto px-4 sm:px-8">
+            
+            <!-- Nút Trở lại ở góc trên trái -->
+            <div>
+                <button onclick="navigateTo('home')" class="inline-flex items-center gap-1.5 text-sm font-bold text-[#0A7D3B] hover:opacity-80 transition-opacity">
+                    <span class="text-xs">◀</span>
+                    <span>Trở lại</span>
+                </button>
+            </div>
+
+            <!-- Nội dung chính giữa: Dấu tích tròn + Tiêu đề + Lời cảm ơn -->
+            <div class="py-12 sm:py-16 text-center max-w-lg mx-auto space-y-4">
+                <!-- Vòng tròn dấu tích lớn -->
+                <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-[#0A7D3B] text-white flex items-center justify-center mx-auto shadow-md">
+                    <svg class="w-12 h-12 sm:w-14 sm:h-14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                </div>
+
+                <!-- Tiêu đề THANH TOÁN THÀNH CÔNG -->
+                <h1 class="text-xl sm:text-2xl font-extrabold uppercase tracking-wide text-[#0A7D3B] pt-2">
+                    THANH TOÁN THÀNH CÔNG
+                </h1>
+
+                <!-- Dòng cảm ơn -->
+                <p class="text-sm sm:text-base text-[#0A7D3B] font-medium">
+                    Cảm ơn bạn đã đặt hàng, sản phẩm sẽ sớm được giao
+                </p>
+
+                <!-- Tóm tắt mã đơn hàng gọn gàng -->
+                <div class="pt-2">
+                    <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FAF2E6] border border-[#E8D9C0] text-xs text-[#2E1913] font-semibold">
+                        <span>Mã đơn: <strong id="success-order-code" class="text-vixua-red">#VX868686</strong></span>
+                        <span class="text-slate-300">|</span>
+                        <span id="success-order-summary">1 sản phẩm</span>
+                    </span>
+                </div>
+            </div>
+
+            <!-- Đường kẻ ngang phân cách -->
+            <div class="border-t border-[#2E1913]/40 my-4"></div>
+
+            <!-- Nút Xem thêm sản phẩm ở góc dưới trái -->
+            <div class="pt-2">
+                <button onclick="navigateTo('products')" class="inline-flex items-center gap-1.5 text-sm font-bold text-[#0A7D3B] hover:opacity-80 transition-opacity">
+                    <span class="text-xs">◀</span>
+                    <span>Xem thêm sản phẩm</span>
+                </button>
+            </div>
+
+        </div>
+    </main>
+
+
     <!-- ================= CHÂN TRANG TRUYỀN THỐNG ================= -->
     <footer class="bg-[#2E1913] text-[#FAF2E6] py-14 border-t border-[#4A2B20]">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -869,7 +927,7 @@
                     <span class="text-slate-600">Tổng thanh toán:</span>
                     <span id="cart-total" class="font-serif font-black text-xl text-vixua-red">0đ</span>
                 </div>
-                <button onclick="alert('Đơn hàng của bạn đã được ghi nhận thành công!')" class="w-full red-gradient text-white font-bold py-3.5 rounded-xl shadow hover:opacity-95">
+                <button onclick="completeCheckout()" class="w-full red-gradient text-white font-bold py-3.5 rounded-xl shadow hover:opacity-95">
                     Tiến Hành Đặt Hàng
                 </button>
             </div>
@@ -1445,7 +1503,7 @@
             alert('Đã đăng xuất tài khoản thành công.');
         }
 
-        /* ================= GIỎ HÀNG ================= */
+        /* ================= GIỎ HÀNG & THANH TOÁN THÀNH CÔNG ================= */
         let cart = [];
         function addToCart(title, price, img, openDrawer = true) {
             const existing = cart.find(i => i.title === title);
@@ -1500,6 +1558,39 @@
 
         function toggleCartDrawer() {
             document.getElementById('cart-drawer').classList.toggle('hidden');
+        }
+
+        function completeCheckout() {
+            if (cart.length === 0) {
+                alert('Giỏ hàng của bạn đang trống. Vui lòng chọn sản phẩm trước khi đặt hàng!');
+                return;
+            }
+
+            const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+            const totalAmount = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+            const orderCode = 'VX' + Math.floor(100000 + Math.random() * 900000);
+
+            document.getElementById('success-order-code').innerText = `#${orderCode}`;
+            document.getElementById('success-order-summary').innerText = `${totalQty} sản phẩm • Tổng: ${totalAmount.toLocaleString('vi-VN')}đ`;
+
+            cart = [];
+            updateCartUI();
+
+            const drawer = document.getElementById('cart-drawer');
+            if (!drawer.classList.contains('hidden')) {
+                drawer.classList.add('hidden');
+            }
+
+            navigateTo('checkout-success');
+
+            if (typeof confetti === 'function') {
+                confetti({
+                    particleCount: 70,
+                    spread: 65,
+                    origin: { y: 0.6 },
+                    colors: ['#8F161A', '#0A7D3B', '#DFC9A7', '#C58F38']
+                });
+            }
         }
 
         document.addEventListener('DOMContentLoaded', () => {
