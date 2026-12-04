@@ -120,6 +120,13 @@
             border-bottom: 2px solid;
             border-right: 2px solid;
         }
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+        .float-slow {
+            animation: floatSlow 4.5s ease-in-out infinite;
+        }
         ::-webkit-scrollbar { width: 6px; height: 6px; }
         ::-webkit-scrollbar-track { background: #FAF2E6; }
         ::-webkit-scrollbar-thumb { background: #8F161A; border-radius: 4px; }
@@ -138,11 +145,11 @@
 
             <!-- Menu Desktop giữa -->
             <nav class="hidden lg:flex items-center gap-9 text-xs uppercase tracking-widest font-semibold text-[#4A2B20]">
-                <a href="javascript:void(0)" onclick="navigateTo('home')" id="nav-home" class="nav-item-active transition-colors py-1">Trang chủ</a>
-                <a href="javascript:void(0)" onclick="navigateTo('about')" id="nav-about" class="hover:text-vixua-red transition-colors py-1">Giới thiệu</a>
-                <a href="javascript:void(0)" onclick="navigateTo('products')" id="nav-products" class="hover:text-vixua-red transition-colors py-1">Sản phẩm</a>
-                <a href="javascript:void(0)" onclick="navigateTo('recipes')" id="nav-recipes" class="hover:text-vixua-red transition-colors py-1">Câu chuyện</a>
-                <a href="javascript:void(0)" onclick="navigateTo('stores')" id="nav-stores" class="hover:text-vixua-red transition-colors py-1">Liên hệ</a>
+                <a href="javascript:void(0)" onclick="navigateTo('home')" id="nav-home" class="nav-link nav-item-active transition-colors py-1">Trang chủ</a>
+                <a href="javascript:void(0)" onclick="navigateTo('about')" id="nav-about" class="nav-link hover:text-vixua-red transition-colors py-1">Giới thiệu</a>
+                <a href="javascript:void(0)" onclick="navigateTo('products')" id="nav-products" class="nav-link hover:text-vixua-red transition-colors py-1">Sản phẩm</a>
+                <a href="javascript:void(0)" onclick="navigateTo('recipes')" id="nav-recipes" class="nav-link hover:text-vixua-red transition-colors py-1">Câu chuyện</a>
+                <a href="javascript:void(0)" onclick="navigateTo('stores')" id="nav-stores" class="nav-link hover:text-vixua-red transition-colors py-1">Liên hệ</a>
             </nav>
 
             <!-- Actions phải: Tìm kiếm | Giỏ hàng | Nút Tài Khoản -->
@@ -172,15 +179,14 @@
 
 
     <!-- =========================================================================
-         PAGE VIEW 1: TRANG CHỦ (BANNER KHẮC PHỤC BIẾN DẠNG & THÊM HỌA TIẾT CỔ)
+         PAGE VIEW 1: TRANG CHỦ (LOGO NHỎ GỌN + KHUNG HÌNH ẢNH GIA VỊ HAI BÊN)
          ========================================================================= -->
     <main id="view-home" class="page-view">
         
-        <!-- HERO BANNER SỬ DỤNG 100% ẢNH GỐC logo.png VÀ HỌA TIẾT CỔ ĐIỂN Á ĐÔNG -->
-        <section class="relative min-h-[480px] sm:min-h-[580px] flex items-center justify-center overflow-hidden border-b border-[#E8D9C0] py-14">
+        <!-- HERO BANNER -->
+        <section class="relative min-h-[480px] sm:min-h-[550px] flex items-center justify-center overflow-hidden border-b border-[#E8D9C0] py-10 sm:py-14">
             
-            <!-- HỆ THỐNG HỌA TIẾT VÂN MÂY CỔ ĐIỂN ĐA TẦNG (TRUYỀN THỐNG Á ĐÔNG) -->
-            <!-- 1. Cụm vân mây cuộn lớn - Góc trên bên trái -->
+            <!-- HỆ THỐNG HỌA TIẾT VÂN MÂY CỔ ĐIỂN -->
             <div class="cloud-pattern absolute -top-4 -left-6 sm:left-8 w-44 sm:w-64">
                 <svg viewBox="0 0 200 100" fill="none" stroke="currentColor" stroke-width="1.3">
                     <path d="M25,75 C25,55 45,50 58,55 C65,36 90,30 110,42 C122,25 152,30 160,55 C172,55 185,68 180,82 C165,95 40,95 25,75 Z"/>
@@ -191,7 +197,6 @@
                 </svg>
             </div>
 
-            <!-- 2. Cụm vân mây dải lượn sóng - Góc dưới bên phải -->
             <div class="cloud-pattern absolute -bottom-6 -right-6 sm:right-12 w-52 sm:w-80">
                 <svg viewBox="0 0 220 110" fill="none" stroke="currentColor" stroke-width="1.3">
                     <path d="M35,85 C35,60 60,55 72,60 C80,42 110,35 135,50 C150,30 185,35 192,65 C205,65 218,80 212,96 C195,110 50,110 35,85 Z"/>
@@ -202,77 +207,126 @@
                 </svg>
             </div>
 
-            <!-- 3. Cụm vân mây lơ lửng góc trên bên phải -->
-            <div class="cloud-pattern absolute top-10 right-8 sm:right-24 w-28 sm:w-44 opacity-50 hidden sm:block">
-                <svg viewBox="0 0 140 70" fill="none" stroke="currentColor" stroke-width="1">
-                    <path d="M15,50 C15,38 30,34 40,38 C48,25 68,22 80,30 C90,18 110,22 115,38 C125,38 130,46 125,54 C115,62 25,62 15,50 Z"/>
-                    <path d="M8,55 C22,55 35,50 48,52 C58,48 74,48 85,53"/>
-                </svg>
-            </div>
-
-            <!-- 4. Cụm vân mây nhẹ góc dưới bên trái -->
-            <div class="cloud-pattern absolute bottom-8 left-10 sm:left-28 w-32 sm:w-48 opacity-45 hidden sm:block">
-                <svg viewBox="0 0 150 75" fill="none" stroke="currentColor" stroke-width="1">
-                    <path d="M18,55 C18,40 32,36 44,40 C52,26 74,24 86,34 C98,22 118,25 124,42 C134,42 140,50 136,58 C126,68 28,68 18,55 Z"/>
-                </svg>
-            </div>
-
-            <!-- HỌA TIẾT HỒI VĂN GÓC KỶ HÀ 4 GÓC BANNER (HERITAGE CORNER ACCENTS) -->
+            <!-- HỌA TIẾT GÓC KỶ HÀ 4 GÓC BANNER -->
             <div class="absolute top-4 left-4 w-8 h-8 border-t-2 border-l-2 border-[#DFC9A7] hidden md:block pointer-events-none"></div>
             <div class="absolute top-4 right-4 w-8 h-8 border-t-2 border-r-2 border-[#DFC9A7] hidden md:block pointer-events-none"></div>
             <div class="absolute bottom-4 left-4 w-8 h-8 border-b-2 border-l-2 border-[#DFC9A7] hidden md:block pointer-events-none"></div>
             <div class="absolute bottom-4 right-4 w-8 h-8 border-b-2 border-r-2 border-[#DFC9A7] hidden md:block pointer-events-none"></div>
 
-            <!-- NỘI DUNG CHÍNH HERO BANNER -->
-            <div class="relative z-10 text-center px-4 max-w-3xl mx-auto space-y-5">
-                
-                <!-- DẤU TRIỆN SON DI SẢN TRANG TRÍ PHÍA TRÊN -->
-                <div class="flex items-center justify-center gap-2 mb-1">
-                    <span class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded border border-vixua-red/40 bg-[#FAF2E6] text-vixua-red font-bold text-[10px] uppercase tracking-widest shadow-xs">
-                        <span class="w-1.5 h-1.5 rounded-full bg-vixua-red"></span>
-                        Di Sản Bản Địa • Khởi Sinh Từ Đất Mẹ
-                    </span>
-                </div>
+            <!-- BỐ CỤC CHÍNH HERO: ẢNH TRÁI - LOGO NHỎ GIỮA - ẢNH PHẢI -->
+            <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-14 lg:px-16 w-full">
+                <div class="grid grid-cols-1 lg:grid-cols-12 items-center gap-6 lg:gap-8">
+                    
+                    <!-- CỘT TRÁI: KHUNG ẢNH GIA VỊ & NGUYÊN LIỆU BẢN ĐỊA (DESKTOP) -->
+                    <div class="hidden lg:flex lg:col-span-3 flex-col items-center">
+                        <div onclick="openHeroVisual('left')" class="relative cursor-pointer group w-full max-w-[230px]">
+                            <!-- Khung vòm truyền thống -->
+                            <div class="rounded-t-full rounded-b-3xl border-2 border-[#DFC9A7] bg-white/80 p-2 shadow-xl overflow-hidden transition-transform duration-300 group-hover:-translate-y-1">
+                                <div class="rounded-t-full rounded-b-2xl overflow-hidden aspect-[4/5] bg-[#EFE2CE] relative">
+                                    <img id="hero-left-bg" src="https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=600&q=80" alt="Gia vị truyền thống" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                    <div class="absolute inset-0 bg-gradient-to-t from-[#2E1913]/65 via-transparent to-transparent"></div>
+                                    <span id="hero-left-label" class="absolute bottom-3 left-3 right-3 text-white font-serif font-bold text-xs text-center drop-shadow">
+                                        Tinh Hoa Gia Vị Việt
+                                    </span>
+                                </div>
+                            </div>
+                            <!-- Hũ gia vị nổi ở góc -->
+                            <div class="absolute -bottom-5 -right-5 w-24 h-24 rounded-2xl bg-[#FAF2E6] border-2 border-[#DFC9A7] shadow-lg p-1.5 flex items-center justify-center float-slow">
+                                <img id="hero-left-jar" src="muoi-tieu-ham.png" alt="Hũ gia vị nổi bật" class="max-h-full max-w-full object-contain">
+                            </div>
+                        </div>
+                    </div>
 
-                <!-- SỬ DỤNG TRỰC TIẾP FILE ẢNH logo.png CHUẨN XÁC 100%, KHÔNG CO DÃN BIẾN DẠNG -->
-                <div class="py-1 flex items-center justify-center">
-                    <img src="logo.png" 
-                         alt="Vị Xưa - Đậm Vị Truyền Thống" 
-                         class="w-56 sm:w-72 md:w-80 max-w-full h-auto object-contain filter drop-shadow-sm select-none transition-transform duration-300 hover:scale-105"
-                         onerror="this.onerror=null; this.parentElement.innerHTML='<span class=\'font-serif font-black text-4xl sm:text-5xl text-vixua-red tracking-tight\'>Vị Xưa</span>';">
-                </div>
+                    <!-- CỘT GIỮA: LOGO NHỎ GỌN + THÔNG ĐIỆP + CTA -->
+                    <div class="lg:col-span-6 text-center space-y-4">
+                        <!-- Dấu triện di sản -->
+                        <div class="flex items-center justify-center">
+                            <span id="hero-badge" class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded border border-vixua-red/40 bg-[#FAF2E6] text-vixua-red font-bold text-[10px] uppercase tracking-widest shadow-xs">
+                                <span class="w-1.5 h-1.5 rounded-full bg-vixua-red"></span>
+                                Di Sản Bản Địa • Khởi Sinh Từ Đất Mẹ
+                            </span>
+                        </div>
 
-                <!-- Tagline: "Hương vị truyền thống / Qua từng thế hệ" -->
-                <div class="space-y-1">
-                    <p class="font-serif text-2xl sm:text-3xl lg:text-4xl text-[#3A2219] font-bold leading-snug">
-                        Hương vị truyền thống
-                    </p>
-                    <p class="font-serif text-2xl sm:text-3xl lg:text-4xl text-[#3A2219] font-bold leading-snug">
-                        Qua từng thế hệ
-                    </p>
-                </div>
+                        <!-- LOGO ĐÃ ĐƯỢC THU NHỎ HỢP LÝ -->
+                        <div class="py-0.5 flex items-center justify-center">
+                            <img src="logo.png" 
+                                 alt="Vị Xưa - Đậm Vị Truyền Thống" 
+                                 class="w-32 sm:w-40 md:w-44 max-w-full h-auto object-contain filter drop-shadow-sm select-none transition-transform duration-300 hover:scale-105"
+                                 onerror="this.onerror=null; this.parentElement.innerHTML='<span class=\'font-serif font-black text-3xl sm:text-4xl text-vixua-red tracking-tight\'>Vị Xưa</span>';">
+                        </div>
 
-                <!-- Nút "Khám phá ngay →" viên thuốc đỏ chuẩn ảnh -->
-                <div class="pt-2">
-                    <button onclick="navigateTo('products')" class="red-gradient hover:opacity-95 text-white font-bold text-xs sm:text-sm px-8 py-3.5 rounded-full shadow-lg hover:shadow-xl transition-all inline-flex items-center gap-2">
-                        <span>Khám phá ngay</span>
-                        <span class="text-sm">→</span>
-                    </button>
-                </div>
+                        <!-- Tagline -->
+                        <div class="space-y-0.5">
+                            <p id="hero-title-1" class="font-serif text-2xl sm:text-3xl lg:text-[34px] text-[#3A2219] font-bold leading-snug">
+                                Hương vị truyền thống
+                            </p>
+                            <p id="hero-title-2" class="font-serif text-2xl sm:text-3xl lg:text-[34px] text-[#3A2219] font-bold leading-snug">
+                                Qua từng thế hệ
+                            </p>
+                        </div>
 
-                <!-- Chấm phân trang "● ○ ○" -->
-                <div class="flex items-center justify-center gap-2.5 pt-4">
-                    <span class="w-2.5 h-2.5 rounded-full bg-vixua-red cursor-pointer"></span>
-                    <span class="w-2.5 h-2.5 rounded-full border border-vixua-red/60 bg-transparent cursor-pointer"></span>
-                    <span class="w-2.5 h-2.5 rounded-full border border-vixua-red/60 bg-transparent cursor-pointer"></span>
+                        <!-- Dải ảnh minh họa gọn gàng trên Mobile & Tablet -->
+                        <div class="lg:hidden grid grid-cols-3 gap-2.5 max-w-xs sm:max-w-sm mx-auto pt-2">
+                            <div onclick="openProductDetail(1)" class="bg-white/90 border border-[#DFC9A7] rounded-2xl p-2 shadow-sm flex flex-col items-center cursor-pointer">
+                                <img src="muoi-tieu-ham.png" alt="Muối tiêu hầm" class="h-14 w-auto object-contain">
+                                <span class="text-[10px] font-bold text-[#3A2219] mt-1 truncate w-full">Muối Tiêu</span>
+                            </div>
+                            <div onclick="navigateTo('combo')" class="bg-white/90 border border-vixua-red/40 rounded-2xl p-2 shadow-md flex flex-col items-center cursor-pointer scale-105">
+                                <img src="combo3-lo.png" alt="Combo 3 Lọ" class="h-14 w-auto object-contain">
+                                <span class="text-[10px] font-bold text-vixua-red mt-1 truncate w-full">Combo 3 Hũ</span>
+                            </div>
+                            <div onclick="openProductDetail(2)" class="bg-white/90 border border-[#DFC9A7] rounded-2xl p-2 shadow-sm flex flex-col items-center cursor-pointer">
+                                <img src="muoi-ot.png" alt="Muối ớt cay thơm" class="h-14 w-auto object-contain">
+                                <span class="text-[10px] font-bold text-[#3A2219] mt-1 truncate w-full">Muối Ớt</span>
+                            </div>
+                        </div>
+
+                        <!-- Nút CTA -->
+                        <div class="pt-2">
+                            <button id="hero-cta-btn" onclick="handleHeroCta()" class="red-gradient hover:opacity-95 text-white font-bold text-xs sm:text-sm px-8 py-3.5 rounded-full shadow-lg hover:shadow-xl transition-all inline-flex items-center gap-2">
+                                <span id="hero-cta-text">Khám phá ngay</span>
+                                <span class="text-sm">→</span>
+                            </button>
+                        </div>
+
+                        <!-- Chấm phân trang tương tác -->
+                        <div class="flex items-center justify-center gap-2.5 pt-2" id="hero-dots">
+                            <button onclick="setHeroSlide(0)" aria-label="Slide 1" class="w-3 h-3 rounded-full bg-vixua-red cursor-pointer transition-all"></button>
+                            <button onclick="setHeroSlide(1)" aria-label="Slide 2" class="w-2.5 h-2.5 rounded-full border border-vixua-red/60 bg-transparent cursor-pointer transition-all"></button>
+                            <button onclick="setHeroSlide(2)" aria-label="Slide 3" class="w-2.5 h-2.5 rounded-full border border-vixua-red/60 bg-transparent cursor-pointer transition-all"></button>
+                        </div>
+                    </div>
+
+                    <!-- CỘT PHẢI: KHUNG ẢNH BỘ QUÀ TẶNG / HŨ GIA VỊ CHÍNH (DESKTOP) -->
+                    <div class="hidden lg:flex lg:col-span-3 flex-col items-center">
+                        <div onclick="openHeroVisual('right')" class="relative cursor-pointer group w-full max-w-[240px]">
+                            <div class="rounded-t-full rounded-b-3xl border-2 border-[#DFC9A7] bg-white/85 p-3 shadow-xl transition-transform duration-300 group-hover:-translate-y-1">
+                                <div class="rounded-t-full rounded-b-2xl bg-[#FAF2E6] aspect-[4/5] flex flex-col items-center justify-center p-4 relative overflow-hidden">
+                                    <span id="hero-right-tag" class="bg-vixua-red text-white text-[9px] font-black px-2.5 py-0.5 rounded-full uppercase tracking-wider mb-2">
+                                        Bán Chạy Nhất
+                                    </span>
+                                    <img id="hero-right-main" src="combo3-lo.png" alt="Bộ sản phẩm Vị Xưa" class="max-h-[165px] w-auto object-contain filter drop-shadow-md group-hover:scale-105 transition-transform duration-500">
+                                    <span id="hero-right-label" class="font-serif font-bold text-xs text-[#2E1913] mt-2 text-center">
+                                        Combo 3 Hũ Bếp Ấm
+                                    </span>
+                                </div>
+                            </div>
+                            <!-- Nhãn tròn trang trí góc trên trái -->
+                            <div class="absolute -top-3 -left-3 w-14 h-14 rounded-full bg-vixua-red text-white flex flex-col items-center justify-center text-[9px] font-bold leading-tight shadow-md border-2 border-[#FAF2E6]">
+                                <span>100%</span>
+                                <span>Tự nhiên</span>
+                            </div>
+                        </div>
+                    </div>
+
                 </div>
             </div>
 
-            <!-- Nút điều hướng mũi tên trái / phải tròn chuẩn ảnh 1 -->
-            <button onclick="alert('Đang xem: Bộ ấn phẩm gia vị di sản Vị Xưa')" class="hidden sm:flex absolute left-8 lg:left-14 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full border border-[#D8C4A6] bg-white/80 hover:bg-white text-vixua-red items-center justify-center text-sm shadow-md transition-all">
+            <!-- Nút điều hướng mũi tên trái / phải -->
+            <button onclick="prevHeroSlide()" class="hidden sm:flex absolute left-4 lg:left-8 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full border border-[#D8C4A6] bg-white/85 hover:bg-white text-vixua-red items-center justify-center text-sm shadow-md transition-all">
                 <i class="fa-solid fa-arrow-left"></i>
             </button>
-            <button onclick="alert('Đang xem: Bộ ấn phẩm gia vị di sản Vị Xưa')" class="hidden sm:flex absolute right-8 lg:right-14 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full border border-[#D8C4A6] bg-white/80 hover:bg-white text-vixua-red items-center justify-center text-sm shadow-md transition-all">
+            <button onclick="nextHeroSlide()" class="hidden sm:flex absolute right-4 lg:right-8 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full border border-[#D8C4A6] bg-white/85 hover:bg-white text-vixua-red items-center justify-center text-sm shadow-md transition-all">
                 <i class="fa-solid fa-arrow-right"></i>
             </button>
         </section>
@@ -281,22 +335,17 @@
         <!-- ================= DẢI PHÂN CÁCH "— SẢN PHẨM NỔI BẬT —" CÓ HOA VĂN MÂY ĐỐI XỨNG ================= -->
         <div class="py-10 px-4">
             <div class="max-w-3xl mx-auto flex items-center justify-center gap-3 sm:gap-5">
-                <!-- Vân mây hoa văn đối xứng trái -->
                 <div class="cloud-pattern w-12 sm:w-16 hidden sm:block">
                     <svg viewBox="0 0 80 40" fill="none" stroke="currentColor" stroke-width="1.3">
                         <path d="M10,30 C10,20 20,18 28,22 C34,14 48,14 55,20 C62,10 75,12 78,24"/>
                         <path d="M28,22 Q38,26 48,22"/>
                     </svg>
                 </div>
-                <!-- Dải gạch chỉ đỏ mỏng -->
                 <span class="h-px w-16 sm:w-28 bg-vixua-red/40"></span>
-                <!-- Tiêu đề phân cách -->
                 <span class="font-serif text-lg sm:text-2xl font-bold text-vixua-red tracking-wide whitespace-nowrap">
                     Sản phẩm nổi bật
                 </span>
-                <!-- Dải gạch chỉ đỏ mỏng -->
                 <span class="h-px w-16 sm:w-28 bg-vixua-red/40"></span>
-                <!-- Vân mây hoa văn đối xứng phải -->
                 <div class="cloud-pattern w-12 sm:w-16 hidden sm:block">
                     <svg viewBox="0 0 80 40" fill="none" stroke="currentColor" stroke-width="1.3" class="transform -scale-x-100">
                         <path d="M10,30 C10,20 20,18 28,22 C34,14 48,14 55,20 C62,10 75,12 78,24"/>
@@ -307,10 +356,9 @@
         </div>
 
 
-        <!-- ================= LƯỚI SẢN PHẨM NỔI BẬT (CHUẨN 2 CỘT MOBILE & 4 CỘT DESKTOP) ================= -->
+        <!-- ================= LƯỚI SẢN PHẨM NỔI BẬT ================= -->
         <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
             <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6" id="home-bestsellers-grid">
-                <!-- Render 10 hũ gia vị ảnh thật của bạn vào đây -->
             </div>
             
             <div class="text-center pt-10">
@@ -381,10 +429,10 @@
             </div>
 
             <div class="flex flex-wrap gap-2 mb-8">
-                <button onclick="filterSpices('all')" class="spice-tab active px-5 py-2 rounded-full text-xs font-bold red-gradient text-white shadow-sm">Tất Cả (10 Hũ)</button>
-                <button onclick="filterSpices('muoi')" class="spice-tab px-5 py-2 rounded-full text-xs font-bold bg-white text-slate-700 border border-[#E8D9C0] hover:bg-slate-100">Muối Chấm & Rang (3)</button>
-                <button onclick="filterSpices('tieu')" class="spice-tab px-5 py-2 rounded-full text-xs font-bold bg-white text-slate-700 border border-[#E8D9C0] hover:bg-slate-100">Dòng Tiêu Bản Địa (2)</button>
-                <button onclick="filterSpices('thao-moc')" class="spice-tab px-5 py-2 rounded-full text-xs font-bold bg-white text-slate-700 border border-[#E8D9C0] hover:bg-slate-100">Bột Củ & Thảo Mộc (5)</button>
+                <button onclick="filterSpices('all', this)" class="spice-tab active px-5 py-2 rounded-full text-xs font-bold red-gradient text-white shadow-sm">Tất Cả (10 Hũ)</button>
+                <button onclick="filterSpices('muoi', this)" class="spice-tab px-5 py-2 rounded-full text-xs font-bold bg-white text-slate-700 border border-[#E8D9C0] hover:bg-slate-100">Muối Chấm & Rang (3)</button>
+                <button onclick="filterSpices('tieu', this)" class="spice-tab px-5 py-2 rounded-full text-xs font-bold bg-white text-slate-700 border border-[#E8D9C0] hover:bg-slate-100">Dòng Tiêu Bản Địa (2)</button>
+                <button onclick="filterSpices('thao-moc', this)" class="spice-tab px-5 py-2 rounded-full text-xs font-bold bg-white text-slate-700 border border-[#E8D9C0] hover:bg-slate-100">Bột Củ & Thảo Mộc (5)</button>
             </div>
 
             <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6" id="products-catalog-grid"></div>
@@ -753,15 +801,15 @@
             <div class="grid md:grid-cols-3 gap-6">
                 <div class="p-6 rounded-3xl bg-white border border-[#E8D9C0]">
                     <h4 class="font-serif font-bold text-base text-vixua-red mb-2">Hà Nội & Miền Bắc</h4>
-                    <p class="text-xs text-slate-600 leading-relaxed">• Siêu thị WinMart / WinMart+<br">• Siêu thị GO! Thăng Long<br">• Chuỗi cửa hàng Circle K</p>
+                    <p class="text-xs text-slate-600 leading-relaxed">• Siêu thị WinMart / WinMart+<br>• Siêu thị GO! Thăng Long<br>• Chuỗi cửa hàng Circle K</p>
                 </div>
                 <div class="p-6 rounded-3xl bg-white border border-[#E8D9C0]">
                     <h4 class="font-serif font-bold text-base text-vixua-red mb-2">TP. HCM & Miền Nam</h4>
-                    <p class="text-xs text-slate-600 leading-relaxed">• Siêu thị Co.opmart & Co.opXtra<br">• Chuỗi Bách Hóa XANH<br">• Siêu thị LOTTE Mart</p>
+                    <p class="text-xs text-slate-600 leading-relaxed">• Siêu thị Co.opmart & Co.opXtra<br>• Chuỗi Bách Hóa XANH<br>• Siêu thị LOTTE Mart</p>
                 </div>
                 <div class="p-6 rounded-3xl bg-white border border-[#E8D9C0]">
                     <h4 class="font-serif font-bold text-base text-vixua-red mb-2">Mua Trực Tuyến</h4>
-                    <p class="text-xs text-slate-600 leading-relaxed">• Shopee Mall: Vị Xưa Official<br">• TikTok Shop: @vixuavn<br">• Hotline: 1900 1234</p>
+                    <p class="text-xs text-slate-600 leading-relaxed">• Shopee Mall: Vị Xưa Official<br>• TikTok Shop: @vixuavn<br>• Hotline: 1900 1234</p>
                 </div>
             </div>
         </div>
@@ -824,28 +872,24 @@
 
     <!-- ================= 3. THANH ĐIỀU HƯỚNG ĐÁY CHUẨN APP MOBILE ================= -->
     <div class="lg:hidden fixed bottom-0 left-0 right-0 z-50 bg-[#FAF2E6]/95 backdrop-blur-md border-t border-[#E0D0B6] py-2 px-6 shadow-2xl flex items-center justify-between">
-        <!-- Tab 1: Trang chủ -->
         <button onclick="navigateTo('home'); setMobileTabActive('home')" id="mob-tab-home" class="flex flex-col items-center gap-1 text-vixua-red">
             <i class="fa-solid fa-house text-lg"></i>
             <span class="text-[10px] font-bold">Trang chủ</span>
             <span class="w-5 h-0.5 bg-vixua-red rounded-full"></span>
         </button>
 
-        <!-- Tab 2: Sản phẩm -->
         <button onclick="navigateTo('products'); setMobileTabActive('products')" id="mob-tab-products" class="flex flex-col items-center gap-1 text-slate-500 hover:text-vixua-red">
             <i class="fa-solid fa-table-cells-large text-lg"></i>
             <span class="text-[10px] font-semibold">Sản phẩm</span>
             <span class="w-5 h-0.5 bg-transparent rounded-full"></span>
         </button>
 
-        <!-- Tab 3: Giỏ hàng -->
         <button onclick="toggleCartDrawer()" class="flex flex-col items-center gap-1 text-slate-500 hover:text-vixua-red relative">
             <i class="fa-solid fa-cart-shopping text-lg"></i>
             <span class="text-[10px] font-semibold">Giỏ hàng</span>
             <span class="w-5 h-0.5 bg-transparent rounded-full"></span>
         </button>
 
-        <!-- Tab 4: Tài khoản -->
         <button onclick="navigateTo('account'); setMobileTabActive('account')" id="mob-tab-account" class="flex flex-col items-center gap-1 text-slate-500 hover:text-vixua-red">
             <i class="fa-regular fa-user text-lg"></i>
             <span class="text-[10px] font-semibold">Tài khoản</span>
@@ -881,7 +925,7 @@
     </div>
 
 
-    <!-- ================= JAVASCRIPT: LOGIC SẢN PHẨM & TƯƠNG TÁC ĐẦY ĐỦ ================= -->
+    <!-- ================= JAVASCRIPT: LOGIC SẢN PHẨM, HERO SLIDES & TƯƠNG TÁC ================= -->
     <script>
         const SPICES_DATA = [
             { 
@@ -1096,6 +1140,90 @@
             }
         ];
 
+        /* ================= HERO SLIDES (TƯƠNG TÁC MŨI TÊN & DẤU CHẤM) ================= */
+        const HERO_SLIDES = [
+            {
+                badge: "Di Sản Bản Địa • Khởi Sinh Từ Đất Mẹ",
+                title1: "Hương vị truyền thống",
+                title2: "Qua từng thế hệ",
+                ctaText: "Khám phá ngay",
+                ctaAction: () => navigateTo('products'),
+                leftBg: "https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=600&q=80",
+                leftLabel: "Tinh Hoa Gia Vị Việt",
+                leftJar: "muoi-tieu-ham.png",
+                leftClick: () => openProductDetail(1),
+                rightTag: "Bán Chạy Nhất",
+                rightMain: "combo3-lo.png",
+                rightLabel: "Combo 3 Hũ Bếp Ấm",
+                rightClick: () => navigateTo('combo')
+            },
+            {
+                badge: "Đồng Muối Sa Huỳnh • Nung Lu Sành 24H",
+                title1: "Đậm đà hạt muối",
+                title2: "Nồng nàn tiêu rừng",
+                ctaText: "Xem Muối Tiêu & Ớt",
+                ctaAction: () => openProductDetail(1),
+                leftBg: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80",
+                leftLabel: "Gà Đồi Chấm Muối Tiêu",
+                leftJar: "muoi-ot.png",
+                leftClick: () => openProductDetail(2),
+                rightTag: "Signature",
+                rightMain: "muoi-tieu-ham.png",
+                rightLabel: "Muối Tiêu Hầm Sa Huỳnh",
+                rightClick: () => openProductDetail(1)
+            },
+            {
+                badge: "Thảo Mộc Cổ Thụ • Trà Bồng & Tây Bắc",
+                title1: "Thuần khiết đất trời",
+                title2: "Không màu tổng hợp",
+                ctaText: "Xem Thảo Mộc Rừng",
+                ctaAction: () => openProductDetail(7),
+                leftBg: "https://images.unsplash.com/photo-1509358271058-acd02cc93858?auto=format&fit=crop&w=600&q=80",
+                leftLabel: "Quế Rừng & Nghệ Nếp",
+                leftJar: "bot-nghe.png",
+                leftClick: () => openProductDetail(8),
+                rightTag: "Nguyên Chất",
+                rightMain: "bot-que.png",
+                rightLabel: "Bột Quế Rừng Trà Bồng",
+                rightClick: () => openProductDetail(7)
+            }
+        ];
+
+        let currentHeroIdx = 0;
+
+        function setHeroSlide(idx) {
+            currentHeroIdx = (idx + HERO_SLIDES.length) % HERO_SLIDES.length;
+            const s = HERO_SLIDES[currentHeroIdx];
+
+            document.getElementById('hero-badge').innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-vixua-red"></span> ${s.badge}`;
+            document.getElementById('hero-title-1').innerText = s.title1;
+            document.getElementById('hero-title-2').innerText = s.title2;
+            document.getElementById('hero-cta-text').innerText = s.ctaText;
+
+            document.getElementById('hero-left-bg').src = s.leftBg;
+            document.getElementById('hero-left-label').innerText = s.leftLabel;
+            document.getElementById('hero-left-jar').src = s.leftJar;
+
+            document.getElementById('hero-right-tag').innerText = s.rightTag;
+            document.getElementById('hero-right-main').src = s.rightMain;
+            document.getElementById('hero-right-label').innerText = s.rightLabel;
+
+            const dots = document.querySelectorAll('#hero-dots button');
+            dots.forEach((dot, i) => {
+                dot.className = (i === currentHeroIdx)
+                    ? "w-3 h-3 rounded-full bg-vixua-red cursor-pointer transition-all"
+                    : "w-2.5 h-2.5 rounded-full border border-vixua-red/60 bg-transparent cursor-pointer transition-all";
+            });
+        }
+
+        function nextHeroSlide() { setHeroSlide(currentHeroIdx + 1); }
+        function prevHeroSlide() { setHeroSlide(currentHeroIdx - 1); }
+        function handleHeroCta() { HERO_SLIDES[currentHeroIdx].ctaAction(); }
+        function openHeroVisual(side) {
+            if (side === 'left') HERO_SLIDES[currentHeroIdx].leftClick();
+            else HERO_SLIDES[currentHeroIdx].rightClick();
+        }
+
         /* ================= BỘ ĐIỀU HƯỚNG CHUYỂN TRANG ================= */
         function navigateTo(pageView) {
             document.querySelectorAll('.page-view').forEach(view => {
@@ -1159,7 +1287,6 @@
             const mainImgEl = document.getElementById('detail-main-img');
             mainImgEl.src = item.img;
 
-            // Render Thumbnails
             const thumbsList = document.getElementById('gallery-thumbs-list');
             thumbsList.innerHTML = '';
             item.gallery.forEach((imgUrl, idx) => {
@@ -1321,12 +1448,14 @@
             });
         }
 
-        function filterSpices(category) {
+        function filterSpices(category, btnEl) {
             currentCat = category;
             document.querySelectorAll('.spice-tab').forEach(btn => {
                 btn.className = "spice-tab px-5 py-2 rounded-full text-xs font-bold bg-white text-slate-700 border border-[#E8D9C0] hover:bg-slate-100";
             });
-            event.target.className = "spice-tab active px-5 py-2 rounded-full text-xs font-bold red-gradient text-white shadow-sm";
+            if (btnEl) {
+                btnEl.className = "spice-tab active px-5 py-2 rounded-full text-xs font-bold red-gradient text-white shadow-sm";
+            }
             renderCatalog();
         }
 
@@ -1384,11 +1513,9 @@
             document.getElementById('profile-name').innerText = name;
             document.getElementById('profile-avatar').innerText = name.charAt(0).toUpperCase();
 
-            // Cập nhật nút tài khoản trên navbar máy tính
             document.getElementById('desktop-user-name').innerText = name.length > 12 ? name.substring(0, 12) + '...' : name;
             document.getElementById('desktop-user-btn').classList.add('bg-white', 'text-vixua-red');
 
-            // Chuyển sang giao diện quản lý tài khoản thành viên
             document.getElementById('account-auth-box').classList.add('hidden');
             document.getElementById('account-profile-box').classList.remove('hidden');
 
@@ -1466,6 +1593,7 @@
         document.addEventListener('DOMContentLoaded', () => {
             renderCatalog();
             renderHomeBestsellers();
+            updateCartUI();
         });
     </script>
 </body>
